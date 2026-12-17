@@ -28,7 +28,9 @@ object AiCapabilityChecker {
         val online = runCatching {
             val manager = appContext.getSystemService(ConnectivityManager::class.java)
             val network = manager?.activeNetwork
-            val caps = network?.let { manager.getNetworkCapabilities(it) }
+            val caps = if (manager != null && network != null) {
+                manager.getNetworkCapabilities(network)
+            } else null
             caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true &&
                 caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
         }.getOrDefault(false)
