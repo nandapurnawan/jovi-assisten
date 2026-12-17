@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Jovi Mate</string>
-    <string name="accessibility_desc">Baca Layar Ini di Jovi Mate. Hanya mengambil teks layar saat kamu menekan tombolnya di overlay asisten. Teks ditampilkan dulu kepadamu dan tidak disimpan.</string>
-    <string name="notif_listener_label">Ringkasan Notifikasi Jovi Mate</string>
+    <string name="app_name">Jovi Assisten</string>
+    <string name="assistant_tagline">Origin Smart Assistant</string>
+    <string name="notification_listener_label">Jovi Smart Notification Parser</string>
+    <string name="accessibility_service_label">Jovi Screen Context Reader</string>
+    <string name="accessibility_service_description">Membaca teks layar saat Anda meminta ringkasan atau analisis. Data diproses hanya setelah Anda memicu perintah.</string>
+    <string name="fgs_channel_id">jovi_keep_alive_channel</string>
+    <string name="fgs_channel_name">Layanan Latar Jovi AI</string>
+    <string name="fgs_notification_title">Jovi AI Siap</string>
+    <string name="fgs_notification_body">Ketuk untuk membuka Jovi Assisten.</string>
 </resources>
