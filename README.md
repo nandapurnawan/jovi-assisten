@@ -1,57 +1,23 @@
 # Jovi Assisten
 
-Asisten AI pribadi untuk Android, berbahasa Indonesia, dibuat untuk HP yang
-tidak punya aplikasi asisten bawaan. Nama tampilan di aplikasi: **Jovi Mate**
-(package `com.novaai.app`, versi 8.0.0).
+Asisten AI Android pribadi berbahasa Indonesia, bergaya Liquid Glass/OriginOS dan ditujukan untuk vivo V40 Lite 5G. Proyek ini bukan aplikasi resmi vivo atau Jovi.
 
-> **Catatan:** proyek pribadi/komunitas, **bukan aplikasi resmi vivo/Jovi**
-> dan tidak berafiliasi dengan vivo. Tidak ada aset, logo, atau kode resmi
-> vivo di repo ini, dan aplikasi ini tidak punya hak istimewa sistem vivo.
+## Teknologi
+- Kotlin, Jetpack Compose, Material 3
+- Gemini 2.5 Flash
+- Google Calendar, Google Tasks, Health Connect
+- CameraX dan ML Kit untuk OCR serta QR/barcode
+- DataStore untuk preferensi lokal
 
-## Fitur
+## Konfigurasi
+Buat local.properties di root proyek dan tambahkan GEMINI_API_KEY=kunci_api_anda. Jangan commit file local.properties, API key, keystore, atau google-services.json.
 
-- 3 tab saja: **Beranda, Asisten, Pengaturan**, bahasa Indonesia ramah.
-- Desain gelap AMOLED dengan kartu kaca bertepi gradasi biru–ungu,
-  mode terang lavender, dan pilihan tema Terang / Gelap AMOLED / Ikut HP.
-- Tombol tepi melayang + lembar bantuan di atas aplikasi lain
-  (izin "tampil di atas aplikasi" opsional, diaktifkan pengguna sendiri).
-- Baca layar saat diminta pengguna (izin aksesibilitas opsional) dan
-  pindai gambar/screenshot dengan OCR ML Kit di perangkat.
-- Kartu aksi kontekstual: ringkas, terjemahkan, balas pesan, buat catatan,
-  buka Maps, simpan ke kalender.
-- Ringkasan notifikasi lokal (izin akses notifikasi opsional), agenda
-  kalender perangkat, cuaca, langkah, dan pengingat minum.
-- Penyedia AI pilihan pengguna: Gemini, endpoint OpenAI-compatible,
-  OpenRouter, atau webhook n8n. Tanpa kunci AI, mode lokal tetap bisa
-  dipakai untuk fungsi dasar.
-- 75 unit test.
-
-## Privasi
-
-- Semua izin sensitif (baca layar, notifikasi, tampil di atas aplikasi,
-  kalender) bersifat opsional dan diaktifkan sendiri oleh pengguna.
-- Isi layar dan notifikasi hanya dikirim ke penyedia AI setelah pengguna
-  menekan aksinya secara eksplisit.
-- Kunci API hanya dimasukkan dan disimpan di dalam aplikasi
-  (terenkripsi AES-GCM dengan Android Keystore). Jangan pernah menaruh
-  kunci API, keystore, atau file `google-services.json` di repo ini —
-  `.gitignore` sudah mengecualikannya.
-
-## Status
-
-- Versi 8.0.0 (versionCode 8), minSdk 29 (Android 10), targetSdk 35.
-- Belum teruji menyeluruh di perangkat nyata dan ke penyedia AI sungguhan.
-- Belum ada: Google Calendar/Tasks OAuth, Health Connect, CameraX,
-  Google Home.
+Untuk Calendar dan Tasks, aktifkan API terkait di Google Cloud Console dan daftarkan OAuth Android client untuk paket com.jovi.assistant dengan SHA-1 sertifikat build.
 
 ## Build
+Buka repo di Android Studio, sinkronkan Gradle, lalu jalankan konfigurasi app. Build terminal memerlukan Gradle wrapper atau instalasi Gradle yang kompatibel.
 
-Proyek Kotlin + Jetpack Compose + Material 3 + Room. Buka folder ini di
-Android Studio, lalu build modul `app`. Gradle wrapper belum disertakan
-di repo ini.
+Fitur yang memerlukan Gemini, OAuth Google, Health Connect, kamera, atau izin sistem perlu konfigurasi dan persetujuan pengguna masing-masing.
 
-## Lisensi
-
-Belum ditentukan. Sampai ada file lisensi, semua hak cipta dipegang
-pemilik repo; silakan baca dan pelajari kodenya, tapi jangan
-mendistribusikan ulang tanpa izin.
+## Status
+Proyek masih dalam pengerjaan dan belum diverifikasi dengan build Android. Jangan anggap APK siap rilis sampai sinkronisasi dan build berhasil.
