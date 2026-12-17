@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Jovi Assisten</string>
-    <string name="assistant_tagline">Origin Smart Assistant</string>
+    <string name="assistant_tagline">Asisten AI Jovi</string>
     <string name="notification_listener_label">Jovi Smart Notification Parser</string>
     <string name="accessibility_service_label">Jovi Screen Context Reader</string>
     <string name="accessibility_service_description">Membaca teks layar saat Anda meminta ringkasan atau analisis. Data diproses hanya setelah Anda memicu perintah.</string>
