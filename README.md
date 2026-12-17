@@ -33,4 +33,4 @@ Kamera, mikrofon, notifikasi, Health Connect, aksesibilitas, overlay, dan layana
 
 ## Status proyek
 
-Kode dan konfigurasi dasar Jovi sudah berada di branch `main`. Sebagian integrasi/layar masih perlu dilengkapi dan proyek belum diverifikasi dengan build APK. Build dapat gagal sampai seluruh kelas yang direferensikan manifest dan UI tersedia serta dependensi tersinkron.
+Struktur dasar aplikasi, Activity, layar, service, dan repository Gemini sudah tersedia di branch `main`. Google Calendar/Tasks baru memiliki alur akun, belum menjalankan operasi API; Health Connect belum membaca data; layar Vision masih placeholder. Proyek belum diverifikasi dengan build APK. Sinkronkan Gradle dan selesaikan integrasi tersebut sebelum menganggap aplikasi siap dipakai atau dirilis.
