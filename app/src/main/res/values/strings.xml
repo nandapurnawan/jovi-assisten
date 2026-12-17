@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jovi Mate</string>
+    <string name="accessibility_desc">Baca Layar Ini di Jovi Mate. Hanya mengambil teks layar saat kamu menekan tombolnya di overlay asisten. Teks ditampilkan dulu kepadamu dan tidak disimpan.</string>
+    <string name="notif_listener_label">Ringkasan Notifikasi Jovi Mate</string>
+</resources>
