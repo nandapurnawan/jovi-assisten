@@ -1,0 +1,8 @@
+-keep class com.google.ai.client.generativeai.** { *; }
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keep class com.google.api.client.** { *; }
+-keep class com.google.api.services.calendar.** { *; }
+-keep class com.google.api.services.tasks.** { *; }
+-dontwarn org.apache.commons.logging.**
+-dontwarn java.awt.**
+-keep class com.google.mlkit.** { *; }
