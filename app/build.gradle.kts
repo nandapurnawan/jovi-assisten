@@ -10,6 +10,8 @@ val localProperties = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
 val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
+val openAiApiKey = localProperties.getProperty("OPENAI_API_KEY", "")
+val openAiModel = localProperties.getProperty("OPENAI_MODEL", "chat-latest")
 
 android {
     namespace = "com.jovi.assistant"
@@ -22,6 +24,8 @@ android {
         versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        buildConfigField("String", "OPENAI_API_KEY", "\"$openAiApiKey\"")
+        buildConfigField("String", "OPENAI_MODEL", "\"$openAiModel\"")
     }
     buildTypes {
         release {
