@@ -21,7 +21,7 @@ class GeminiRepository(
 ) {
     private val model by lazy {
         GenerativeModel(
-            modelName = "gemini-2.5-flash",
+            modelName = "gemini-3.5-flash-lite",
             apiKey = BuildConfig.GEMINI_API_KEY
         )
     }
