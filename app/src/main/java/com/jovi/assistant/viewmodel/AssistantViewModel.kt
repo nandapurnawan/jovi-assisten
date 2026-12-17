@@ -38,7 +38,7 @@ data class AssistantUiState(
 class AssistantViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app = application as JoviApplication
-    private val geminiRepository = app.geminiRepository
+    private val openAiRepository = app.openAiRepository
     private val preferences = app.preferences
 
     private val _uiState = MutableStateFlow(AssistantUiState())
@@ -81,7 +81,7 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
         }
 
         viewModelScope.launch {
-            val result = geminiRepository.askAssistant(
+            val result = openAiRepository.askAssistant(
                 userPrompt = prompt,
                 screenContext = screenContext
             )
