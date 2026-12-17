@@ -79,9 +79,7 @@ fun SettingsPermissionScreen(
                 available = capability.cloudReady,
                 detail = capability.cloudDetail
             )
-            val nanoAvailable = capability.nanoStatus == FeatureStatus.AVAILABLE ||
-                capability.nanoStatus == FeatureStatus.DOWNLOADABLE ||
-                capability.nanoStatus == FeatureStatus.DOWNLOADING
+            val nanoAvailable = capability.nanoStatus == FeatureStatus.AVAILABLE
             AiStatusRow(
                 name = "Gemini Nano / AICore",
                 available = nanoAvailable,
