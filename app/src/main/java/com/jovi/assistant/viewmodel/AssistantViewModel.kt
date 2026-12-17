@@ -25,7 +25,7 @@ data class AssistantUiState(
     val messages: List<ChatMessage> = listOf(
         ChatMessage(
             role = MessageRole.ASSISTANT,
-            text = "Hai! Saya Jovi AI. Saya bisa mengatur jadwal Google Calendar, menambah Google Tasks, membuka aplikasi, menyalakan senter, atau meringkas layar yang sedang Anda buka."
+            text = "Hai! Saya Jovi Assisten. Tanyakan apa saja, minta ringkasan layar setelah mengaktifkan izin aksesibilitas, atau gunakan Jovi Vision untuk menganalisis foto."
         )
     ),
     val inputText: String = "",
