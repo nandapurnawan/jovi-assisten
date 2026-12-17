@@ -17,18 +17,18 @@ data class AiCapability(
     val cloudDetail: String,
     val nanoStatus: Int?,
     val nanoDetail: String,
-    val localModelReady: Boolean,
+    val localHardwareSuitable: Boolean,
+    val localModelPresent: Boolean,
     val localDetail: String
 )
 
-/** Runtime checks for AI providers; device support is checked through ML Kit/AICore. */
 object AiCapabilityChecker {
     suspend fun inspect(context: Context): AiCapability = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val online = runCatching {
             val manager = appContext.getSystemService(ConnectivityManager::class.java)
             val network = manager?.activeNetwork
-            val caps = network?.let(manager::getNetworkCapabilities)
+            val caps = network?.let { manager.getNetworkCapabilities(it) }
             caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true &&
                 caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
         }.getOrDefault(false)
@@ -47,7 +47,7 @@ object AiCapabilityChecker {
                 val status = model.checkStatus()
                 val detail = when (status) {
                     FeatureStatus.AVAILABLE -> "Gemini Nano siap digunakan offline."
-                    FeatureStatus.DOWNLOADABLE -> "Didukung; model perlu diunduh dahulu."
+                    FeatureStatus.DOWNLOADABLE -> "Didukung; model dapat diunduh melalui AICore."
                     FeatureStatus.DOWNLOADING -> "Model Gemini Nano sedang diunduh."
                     else -> "Gemini Nano tidak tersedia pada perangkat/konfigurasi ini."
                 }
@@ -62,18 +62,18 @@ object AiCapabilityChecker {
         val arm64 = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" }
         val freeBytes = StatFs(appContext.filesDir.absolutePath).availableBytes
         val modelDir = appContext.getDir("models", Context.MODE_PRIVATE)
-        val modelFile = modelDir.listFiles()?.firstOrNull {
+        val modelFile = modelDir.listFiles()?.any {
             it.isFile && it.extension.equals("litertlm", ignoreCase = true)
-        }
+        } == true
         val memoryGb = memoryInfo.totalMem / (1024.0 * 1024 * 1024)
-        val localHardwarePlausible = arm64 && memoryGb >= 4.0 && freeBytes >= 1L * 1024 * 1024 * 1024
-        val localReady = localHardwarePlausible && modelFile != null
+        val enoughStorage = freeBytes >= 1L * 1024 * 1024 * 1024
+        val localHardwareSuitable = arm64 && memoryGb >= 4.0 && enoughStorage
         val localDetail = when {
-            !arm64 -> "Perangkat bukan ARM64; runtime model lokal belum didukung."
-            memoryGb < 4.0 -> "RAM perangkat di bawah rekomendasi 4 GB."
-            freeBytes < 1L * 1024 * 1024 * 1024 -> "Penyimpanan internal tersisa kurang dari 1 GB."
-            modelFile == null -> "Perangkat cukup untuk dicoba, tetapi model .litertlm belum dipasang."
-            else -> "Model ditemukan; runtime LiteRT-LM perlu diintegrasikan sebelum inferensi."
+            !arm64 -> "CPU bukan ARM64; model lokal tidak dapat dijalankan oleh runtime yang direncanakan."
+            memoryGb < 4.0 -> "RAM di bawah rekomendasi awal 4 GB."
+            !enoughStorage -> "Penyimpanan internal tersisa kurang dari 1 GB."
+            !modelFile -> "Perangkat memenuhi syarat awal, tetapi file model .litertlm belum dipasang."
+            else -> "File model ditemukan. Runtime LiteRT-LM belum diaktifkan di aplikasi."
         }
 
         AiCapability(
@@ -81,7 +81,8 @@ object AiCapabilityChecker {
             cloudDetail = cloudDetail,
             nanoStatus = nanoStatusAndDetail.first,
             nanoDetail = nanoStatusAndDetail.second,
-            localModelReady = localReady,
+            localHardwareSuitable = localHardwareSuitable,
+            localModelPresent = modelFile,
             localDetail = localDetail
         )
     }
