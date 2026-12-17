@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             JoviTheme {
+                val app = application as JoviApplication
                 val nav = rememberNavController()
                 val dashboardVm: DashboardViewModel = viewModel()
                 val assistantVm: AssistantViewModel = viewModel()
@@ -47,7 +48,7 @@ class MainActivity : ComponentActivity() {
                     ActivityResultContracts.StartActivityForResult()
                 ) { dashboardVm.handleGoogleSignInResult(it.data) }
                 val health = rememberLauncherForActivityResult(
-                    application.healthConnectManager.createRequestPermissionsContract()
+                    app.healthConnectManager.createRequestPermissionsContract()
                 ) { dashboardVm.refreshHealthData() }
                 val mic = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestPermission()
