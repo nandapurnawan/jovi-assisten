@@ -69,6 +69,7 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
+    implementation("com.google.mlkit:genai-prompt:1.0.0")
     implementation("com.google.android.gms:play-services-auth:22.0.0")
     implementation("com.google.api-client:google-api-client-android:2.9.4") { exclude(group = "org.apache.httpcomponents") }
     implementation("com.google.http-client:google-http-client-gson:2.2.0")
